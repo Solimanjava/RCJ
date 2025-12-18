@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع مراكز التدريب الرياضية المتخصصة</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Chart.js for charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #0ea5e9;
+            --accent-color: #f59e0b;
+            --success-color: #10b981;
+            --light-color: #f8fafc;
+            --dark-color: #1e293b;
+        }
+        
+        /* Password Protection Styles */
+        .password-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+        
+        .password-container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .password-logo {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 2.5rem;
+            margin: 0 auto 25px;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.4);
+        }
+        
+        .password-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+        
+        .password-subtitle {
+            color: #64748b;
+            font-weight: 500;
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+        
+        .password-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-family: 'Cairo', sans-serif;
+            text-align: center;
+            letter-spacing: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .password-input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2);
+        }
+        
+        .password-input.shake {
+            animation: shake 0.5s ease;
+            border-color: #ef4444;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+        
+        .password-button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .password-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.4);
+        }
+        
+        .password-error {
+            color: #ef4444;
+            margin-top: 20px;
+            font-weight: 600;
+            display: none;
+            padding: 10px;
+            background-color: #fef2f2;
+            border-radius: 8px;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .password-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .slide {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            padding: 40px;
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-header {
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .slide-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .slide-subtitle {
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 1.4rem;
+        }
+        
+        .content-box {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-right: 5px solid var(--secondary-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .content-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .icon-box {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 60px;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            height: 100%;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 30px auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--primary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 4px solid var(--primary-color);
+            border-radius: 50%;
+            top: 15px;
+            right: -10px;
+            z-index: 1;
+        }
+        
+        .timeline-item.left {
+            left: 0;
+        }
+        
+        .timeline-item.right {
+            left: 50%;
+        }
+        
+        .timeline-item.right::after {
+            left: -10px;
+            right: auto;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: var(--light-color);
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timeline-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .slide-indicator {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ccc;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .indicator-dot.active {
+            background-color: var(--primary-color);
+            transform: scale(1.2);
+        }
+        
+        .kpi-badge {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-weight: 600;
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .partnership-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 0;
+        }
+        
+        .org-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), #3b82f6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .plus-sign {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin: 0 20px;
+        }
+        
+        .result-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--success-color), #34d399);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: 700;
+            text-align: center;
+            padding: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .highlight-text {
+            background: linear-gradient(90deg, rgba(30, 58, 138, 0.1), rgba(14, 165, 233, 0.1));
+            border-right: 5px solid var(--secondary-color);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .slide {
+                padding: 25px;
+            }
+            
+            .slide-title {
+                font-size: 1.8rem;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+                right: auto;
+            }
+            
+            .timeline-item.right {
+                left: 0;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Password Protection Overlay -->
+    <div class="password-overlay" id="passwordOverlay">
+        <div class="password-container">
+            <div class="password-logo">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h1 class="password-title">مشروع مراكز التدريب الرياضية المتخصصة</h1>
+            <h2 class="password-subtitle">الرجاء إدخال كلمة المرور للوصول</h2>
+            <input type="password" id="passwordInput" class="password-input" placeholder="أدخل كلمة المرور هنا" dir="ltr">
+            <button id="submitPassword" class="password-button">دخول <i class="fas fa-arrow-left ms-2"></i></button>
+            <p id="passwordError" class="password-error">كلمة المرور غير صحيحة، الرجاء المحاولة مرة أخرى</p>
+        </div>
+    </div>
+
+    <div class="presentation-container">
+        <!-- Navigation Dots -->
+        <div class="slide-indicator">
+            <div class="indicator-dot active" data-slide="1"></div>
+            <div class="indicator-dot" data-slide="2"></div>
+            <div class="indicator-dot" data-slide="3"></div>
+            <div class="indicator-dot" data-slide="4"></div>
+            <div class="indicator-dot" data-slide="5"></div>
+            <div class="indicator-dot" data-slide="6"></div>
+            <div class="indicator-dot" data-slide="7"></div>
+            <div class="indicator-dot" data-slide="8"></div>
+            <div class="indicator-dot" data-slide="9"></div>
+            <div class="indicator-dot" data-slide="10"></div>
+        </div>
+
+        <!-- Slide 1: Title Slide -->
+        <div class="slide active" id="slide1">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="logo">
+                    <i class="fas fa-futbol"></i>
+                </div>
+            </div>
+            
+            <div class="slide-header text-center">
+                <h1 class="slide-title">مشروع مراكز التدريب الرياضية المتخصصة</h1>
+                <h2 class="slide-subtitle">لأهالي الجبيل الصناعية</h2>
+            </div>
+            
+            <div class="text-center mb-5">
+                <h4 class="text-muted">شراكة استراتيجية بين الهيئة الملكية بالجبيل الصناعية ونادي الجبيل الرياضي</h4>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-6 mb-4">
+                    <div class="content-box">
+                        <div class="icon-box">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h4>الرؤية</h4>
+                        <p>الريادة في تقديم التدريب الرياضي المتخصص والشامل لأفراد المجتمع في المدن الصناعية، نحو جيلٍ صحيٍّ، واعٍ، ومتميز رياضياً.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="content-box">
+                        <div class="icon-box">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <h4>الرسالة</h4>
+                        <p>توفير بيئة تدريبية محفزة وعلمية تحت إشراف كوادر مؤهلة، لتعميم ثقافة ممارسة الرياضة بشكل منهجي بين جميع فئات المجتمع.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <p class="lead">تماشياً مع رؤية المملكة العربية السعودية 2030</p>
+                <div class="kpi-badge">الاستثمار في رأس المال البشري</div>
+                <div class="kpi-badge">تعزيز الصحة العامة</div>
+                <div class="kpi-badge">بناء مجتمع رياضي واعٍ</div>
+            </div>
+        </div>
+
+        <!-- Slide 2: الأهداف الاستراتيجية -->
+        <div class="slide" id="slide2">
+            <div class="slide-header">
+                <h1 class="slide-title">الأهداف الاستراتيجية للمشروع</h1>
+                <h2 class="slide-subtitle">غايات نطمح لتحقيقها من خلال هذا المشروع</h2>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="content-box">
+                        <div class="icon-box" style="background-color: var(--success-color);">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h4>تعزيز الصحة العامة واللياقة البدنية</h4>
+                        <p>خفض معدلات السمنة والأمراض المزمنة المرتبطة بقلة النشاط البدني بين سكان الجبيل الصناعية.</p>
+                        <div class="progress mt-3" style="height: 10px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: 85%;" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <small class="text-muted">هدف خفض السمنة بنسبة 15% خلال 3 سنوات</small>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="content-box">
+                        <div class="icon-box" style="background-color: var(--secondary-color);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>بناء مجتمع رياضي واعٍ</h4>
+                        <p>نشر الثقافة الرياضية المستندة إلى الأسس العلمية السليمة في التدريب والتغذية.</p>
+                        <div class="progress mt-3" style="height: 10px;">
+                            <div class="progress-bar bg-info" role="progressbar" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <small class="text-muted">هدف زيادة الوعي الرياضي بنسبة 25% سنوياً</small>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="content-box">
+                        <div class="icon-box" style="background-color: var(--accent-color);">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h4>اكتشاف ورعاية المواهب الرياضية</h4>
+                        <p>إنشاء قاعدة بيانات للمواهب وتوفير مسارات تدريبية متقدمة للوصول بهم إلى مستويات التنافس العالي.</p>
+                        <div class="progress mt-3" style="height: 10px;">
+                            <div class="progress-bar bg-warning" role="progressbar" style="width: 60%;" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <small class="text-muted">هدف اكتشاف 50 موهبة رياضية سنوياً</small>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="content-box">
+                        <div class="icon-box" style="background-color: var(--primary-color);">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h4>تحسين جودة الحياة</h4>
+                        <p>جعل الجبيل الصناعية بيئة جاذبة للعائلات من خلال توفير خيارات ترفيهية وصحية عالية الجودة.</p>
+                        <div class="progress mt-3" style="height: 10px;">
+                            <div class="progress-bar bg-primary" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <small class="text-muted">هدف زيادة رضا السكان عن جودة الحياة إلى 85%</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight-text">
+                <i class="fas fa-lightbulb text-warning me-2"></i>
+                <strong>نقطة تحول:</strong> يمثل هذا المشروع تحولاً من الرياضة الترفيهية إلى الرياضة كاستثمار استراتيجي في رأس المال البشري وتحسين جودة الحياة.
+            </div>
+        </div>
+
+        <!-- Slide 3: التحليل الاستراتيجي (SWOT) -->
+        <div class="slide" id="slide3">
+            <div class="slide-header">
+                <h1 class="slide-title">التحليل الاستراتيجي (SWOT)</h1>
+                <h2 class="slide-subtitle">نقاط القوة والضعف والفرص والتهديدات</h2>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="content-box" style="border-right-color: var(--success-color);">
+                        <h4 class="text-success"><i class="fas fa-thumbs-up me-2"></i> نقاط القوة</h4>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">الشراكة الاستراتيجية بين الهيئة الملكية ونادي الجبيل</li>
+                            <li class="list-group-item">الجمهور المستهدف الواضح (قاعدة سكانية كبيرة)</li>
+                            <li class="list-group-item">الدعم المؤسسي من هيئة ذات تأثير كبير</li>
+                            <li class="list-group-item">توفر إمكانات مادية وبشرية كبيرة</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="content-box" style="border-right-color: #ef4444;">
+                        <h4 class="text-danger"><i class="fas fa-exclamation-triangle me-2"></i> نقاط الضعف</h4>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">حداثة التجربة وآلية العمل المشترك</li>
+                            <li class="list-group-item">التحديات التشغيلية في التنسيق بين مؤسستين كبيرتين</li>
+                            <li class="list-group-item">الاعتماد على طرفين (أي خلل قد يؤثر على المشروع)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="content-box" style="border-right-color: var(--accent-color);">
+                        <h4 class="text-warning"><i class="fas fa-bullseye me-2"></i> الفرص</h4>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">السياق الوطني الداعم (رؤية 2030)</li>
+                            <li class="list-group-item">وعي المجتمع المتزايد بالصحة واللياقة البدنية</li>
+                            <li class="list-group-item">فرصة للتميز المحلي وإنتاج أبطال رياضيين</li>
+                            <li class="list-group-item">إمكانية التوسع جغرافياً وبرامجياً</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="content-box" style="border-right-color: #8b5cf6;">
+                        <h4 class="text-purple"><i class="fas fa-shield-alt me-2"></i> التهديدات</h4>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">منافسة مراكز اللياقة الخاصة</li>
+                            <li class="list-group-item">التقلبات الاقتصادية وتأثيرها على الميزانيات</li>
+                            <li class="list-group-item">العادات المجتمعية (نمط الحياة الخامل)</li>
+                            <li class="list-group-item">التحديات اللوجستية (مواعيد ومسارات النقل)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="swotChart"></canvas>
+            </div>
+            
+            <div class="highlight-text">
+                <i class="fas fa-chart-line text-primary me-2"></i>
+                <strong>الاستنتاج:</strong> نقاط القوة والفرص تفوق بكثير نقاط الضعف والتهديدات، مما يجعل المشروع مجدياً وقابلاً للنجاح مع التخطيط السليم.
+            </div>
+        </div>
+
+        <!-- Slide 4: نموذج الشراكة -->
+        <div class="slide" id="slide4">
+            <div class="slide-header">
+                <h1 class="slide-title">نموذج الشراكة والتكامل المؤسسي</h1>
+                <h2 class="slide-subtitle">تكامل الأدوار بين الهيئة الملكية ونادي الجبيل الرياضي</h2>
+            </div>
+            
+            <div class="partnership-visual">
+                <div class="org-circle">
+                    الهيئة الملكية<br>البنية التحتية والدعم
+                </div>
+                <div class="plus-sign">+</div>
+                <div class="org-circle">
+                    نادي الجبيل<br>الخبرة الفنية والتدريب
+                </div>
+                <div class="plus-sign">=</div>
+                <div class="result-circle">
+                    مراكز تدريب<br>رياضية متخصصة<br>عالية الجودة
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-md-6 mb-4">
+                    <div class="content-box">
+                        <h4 class="text-primary"><i class="fas fa-landmark me-2"></i> دور الهيئة الملكية</h4>
+                        <ul>
+                            <li><strong>توفير البنية التحتية:</strong> تخصيص وتجهيز مراكز التدريب في مواقع استراتيجية</li>
+                            <li><strong>توفير خدمات النقل:</strong> حافلات مكيفة ومجهزة تنطلق في أوقات منتظمة</li>
+                            <li><strong>تأمين المعدات الرياضية:</strong> توفير أحدث الأجهزة والأدوات الرياضية</li>
+                            <li><strong>الدعم الإداري والمالي:</strong> تغطية التكاليف التشغيلية وتسهيل الإجراءات</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="content-box">
+                        <h4 class="text-success"><i class="fas fa-futbol me-2"></i> دور نادي الجبيل الرياضي</h4>
+                        <ul>
+                            <li><strong>المنهجية العلمية للتدريب:</strong> تصميم برامج تدريبية متخصصة حسب الفئة العمرية</li>
+                            <li><strong>توفير الكوادر المؤهلة:</strong> مدربين معتمدين ومتخصصين في مختلف الرياضات</li>
+                            <li><strong>الإشراف الفني والتشغيلي:</strong> إدارة الجدولة اليومية والأنشطة</li>
+                            <li><strong>التسويق والاتصال:</strong> استغلال قاعدة الجماهيرية للنادي لجذب المنتسبين</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="partnershipChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Slide 5: البرامج التدريبية المقترحة -->
+        <div class="slide" id="slide5">
+            <div class="slide-header">
+                <h1 class="slide-title">البرامج والأنشطة التدريبية المقترحة</h1>
+                <h2 class="slide-subtitle">تصميم برامج تراعي مبدأ التدرج والتخصص</h2>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-number">6-12</div>
+                        <div class="stat-label">سنة</div>
+                        <h4 class="mt-3">برامج الناشئين</h4>
+                        <ul class="text-start mt-3">
+                            <li>التهيئة الرياضية الشاملة</li>
+                            <li>تطوير المهارات الحركية</li>
+                            <li>اكتشاف الميول والمواهب</li>
+                            <li>ترسيخ القيم الرياضية</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="stat-card" style="background: linear-gradient(135deg, #0ea5e9, #38bdf8);">
+                        <div class="stat-number">13+</div>
+                        <div class="stat-label">سنة فما فوق</div>
+                        <h4 class="mt-3">برامج الشباب والكبار</h4>
+                        <ul class="text-start mt-3">
+                            <li>برامج اللياقة البدنية</li>
+                            <li>برامج التدريب المتخصص</li>
+                            <li>برامج التخسيس</li>
+                            <li>برامج التأهيل الرياضي</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="stat-card" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">
+                        <div class="stat-number">خاصة</div>
+                        <div class="stat-label">فئات</div>
+                        <h4 class="mt-3">برامج الفئات الخاصة</h4>
+                        <ul class="text-start mt-3">
+                            <li>برامج كبار السن</li>
+                            <li>برامج ذوي الاحتياجات الخاصة</li>
+                            <li>برامج للسيدات حصرياً</li>
+                            <li>برامج تأهيلية</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="programsChart"></canvas>
+            </div>
+            
+            <div class="highlight-text">
+                <i class="fas fa-users text-info me-2"></i>
+                <strong>شمولية المشروع:</strong> تم تصميم البرامج لتشمل جميع فئات المجتمع (الناشئين، الشباب، الكبار، كبار السن، ذوي الاحتياجات الخاصة، السيدات) مما يضمن تحقيق أقصى استفادة مجتمعية.
+            </div>
+        </div>
+
+        <!-- Slide 6: الجدوى الاقتصادية والمالية -->
+        <div class="slide" id="slide6">
+            <div class="slide-header">
+                <h1 class="slide-title">الجدوى الاقتصادية والمالية</h1>
+                <h2 class="slide-subtitle">مصادر التمويل وهيكل التكاليف والعائد المتوقع</h2>
+            </div>
+            
+            <div class="row mb-4">
+                <div class="col-md-4 mb-4">
+                    <div class="content-box">
+                        <h4 class="text-primary">مصادر التمويل</h4>
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">ميزانية الهيئة الملكية</h6>
+                                <small class="text-muted">المخصصة لتحسين جودة الحياة</small>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex align-items-center mb-3">
+                                              
+                        </div>
+                        
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-warning text-white d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">الرعاية والاستثمار</h6>
+                                <small class="text-muted">من الشركات الصناعية في الجبيل</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-8">
+                    <div class="chart-container">
+                        <canvas id="financeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="content-box text-center">
+                        <h4 class="text-success">العائد الصحي</h4>
+                        <div class="display-4 text-success mb-2">35%</div>
+                        <p class="text-muted">توفير متوقع في تكاليف الرعاية الصحية على المدى الطويل</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="content-box text-center">
+                        <h4 class="text-primary">العائد الاجتماعي</h4>
+                        <div class="display-4 text-primary mb-2">25%</div>
+                        <p class="text-muted">تقليل متوقع في معدلات الجريمة والسلوكيات المنحرفة</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="content-box text-center">
+                        <h4 class="text-warning">العائد الإعلامي</h4>
+                        <div class="display-4 text-warning mb-2">+40%</div>
+                        <p class="text-muted">تحسين صورة الجبيل الصناعية كمدينة متكاملة وصحية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: خطة التنفيذ -->
+        <div class="slide" id="slide7">
+            <div class="slide-header">
+                <h1 class="slide-title">خطة التنفيذ والتوقيت الزمني</h1>
+                <h2 class="slide-subtitle">جدول زمني لتنفيذ المشروع على ثلاث مراحل رئيسية</h2>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-title">المرحلة الأولى (6 أشهر)</div>
+                        <p>التخطيط والتصميم، تشكيل اللجنة العليا، إعداد الدراسات التفصيلية، اختيار المواقع، وإعداد وثائق العطاءات.</p>
+                        <div class="kpi-badge">تشكيل اللجنة</div>
+                        <div class="kpi-badge">الدراسات التفصيلية</div>
+                        <div class="kpi-badge">اختيار المواقع</div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-title">المرحلة الثانية (12 شهر)</div>
+                        <p>البناء والتجهيز، تجهيز المرافق، شراء المعدات، تعيين الكوادر الرئيسية، ووضع البرامج التدريبية النهائية.</p>
+                        <div class="kpi-badge">البناء والتجهيز</div>
+                        <div class="kpi-badge">شراء المعدات</div>
+                        <div class="kpi-badge">تعيين الكوادر</div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-title">المرحلة الثالثة (3 أشهر)</div>
+                        <p>التشغيل التجريبي والتسويق، فتح باب التسجيل، التشغيل التجريبي لمدة محدودة، جمع الملاحظات، والانطلاق الرسمي.</p>
+                        <div class="kpi-badge">التشغيل التجريبي</div>
+                        <div class="kpi-badge">التسويق</div>
+                        <div class="kpi-badge">الانطلاق الرسمي</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="text-center">
+                        <div class="display-4 text-primary">6</div>
+                        <p>أشهر تخطيط</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="text-center">
+                        <div class="display-4 text-success">12</div>
+                        <p>أشهر بناء وتجهيز</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="text-center">
+                        <div class="display-4 text-warning">3</div>
+                        <p>أشهر تشغيل تجريبي</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="text-center">
+                        <div class="display-4 text-info">21</div>
+                        <p>شهر إجمالي المدة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: نظام المتابعة والتقييم -->
+        <div class="slide" id="slide8">
+            <div class="slide-header">
+                <h1 class="slide-title">نظام المتابعة والتقييم</h1>
+                <h2 class="slide-subtitle">مؤشرات الأداء الرئيسية (KPIs) لضمان نجاح المشروع</h2>
+            </div>
+            
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="chart-container">
+                        <canvas id="kpiChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="content-box h-100">
+                        <h4 class="text-primary">مؤشرات الأداء الرئيسية</h4>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                عدد المنتسبين ونسبة الاحتفاظ بهم
+                                <span class="badge bg-primary rounded-pill">KPI #1</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                رضا المستفيدين (نتائج الاستبيانات)
+                                <span class="badge bg-primary rounded-pill">KPI #2</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                التحسن في مستويات اللياقة البدنية
+                                <span class="badge bg-primary rounded-pill">KPI #3</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                عدد المواهب المكتشفة
+                                <span class="badge bg-primary rounded-pill">KPI #4</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                تكلفة الخدمة لكل منتسب
+                                <span class="badge bg-primary rounded-pill">KPI #5</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="content-box text-center">
+                        <h5 class="text-success">الاستدامة</h5>
+                        <p>نظام التقييم المستمر يضمن استدامة المشروع وقابلية التوسع المستقبلي</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="content-box text-center">
+                        <h5 class="text-primary">المرونة</h5>
+                        <p>القدرة على تعديل البرامج والخدمات بناءً على نتائج التقييم ومتطلبات المجتمع</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="content-box text-center">
+                        <h5 class="text-warning">المساءلة</h5>
+                        <p>ضمان الشفافية والمساءلة في استخدام الموارد وتحقيق الأهداف المحددة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: التوصيات والتحليل -->
+        <div class="slide" id="slide9">
+            <div class="slide-header">
+                <h1 class="slide-title">التحليل والتوصيات القائمة على البيانات</h1>
+                <h2 class="slide-subtitle">توصيات مستندة إلى تحليل البيانات والسيناريوهات المحتملة</h2>
+            </div>
+            
+            <div class="row mb-4">
+                <div class="col-md-8">
+                    <div class="chart-container">
+                        <canvas id="recommendationChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="content-box h-100">
+                        <h4 class="text-primary">توصيات علم البيانات</h4>
+                        <div class="mb-3">
+                            <h6 class="text-success">تحليل البيانات السلوكية</h6>
+                            <p>استخدام تحليلات البيانات لفهم أنماط المشاركة وتحسين البرامج.</p>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <h6 class="text-primary">التنبؤ بالأداء</h6>
+                            <p>نماذج تنبؤية لتوقع نسب المشاركة واحتياجات المجتمع.</p>
+                        </div>
+                        
+                        <div>
+                            <h6 class="text-warning">تحسين تجربة المستخدم</h6>
+                            <p>تحليل بيانات المستخدمين لتحسين تصميم البرامج والخدمات.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="content-box">
+                        <h5 class="text-primary"><i class="fas fa-chart-bar me-2"></i> تحليل سيناريوهات النجاح</h5>
+                        <p>بناءً على البيانات والتحليلات، تظهر ثلاثة سيناريوهات رئيسية:</p>
+                        <ul>
+                            <li><strong>السيناريو المتفائل:</strong> تحقيق جميع الأهداف بنسبة 90-100%</li>
+                            <li><strong>السيناريو المتوسط:</strong> تحقيق الأهداف بنسبة 70-89%</li>
+                            <li><strong>السيناريو المحافظ:</strong> تحقيق الأهداف بنسبة 50-69%</li>
+                        </ul>
+                        <div class="progress mt-3" style="height: 15px;">
+                            <div class="progress-bar bg-success" style="width: 40%;">متفائل 40%</div>
+                            <div class="progress-bar bg-primary" style="width: 45%;">متوسط 45%</div>
+                            <div class="progress-bar bg-warning" style="width: 15%;">محافظ 15%</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="content-box">
+                        <h5 class="text-success"><i class="fas fa-lightbulb me-2"></i> توصيات التنفيذ</h5>
+                        <ul>
+                            <li>بدء المشروع بمرحلة تجريبية في موقع واحد قبل التوسع</li>
+                            <li>استخدام أنظمة حجز ذكية تعتمد على الذكاء الاصطناعي</li>
+                            <li>تطبيق تطبيق جوال للمتابعة الشخصية والتقييم</li>
+                            <li>إنشاء نظام حوافز قائم على البيانات لزيادة المشاركة</li>
+                            <li>تطوير شراكات مع جامعات محلية للبحث والتط  ير</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: الخاتمة -->
+        <div class="slide" id="slide10">
+            <div class="slide-header">
+                <h1 class="slide-title">الخاتمة والتوصيات النهائية</h1>
+                <h2 class="slide-subtitle">خلاصة المشروع والدعوة للعمل</h2>
+            </div>
+            
+            <div class="text-center mb-5">
+                <div class="logo-container">
+                    <div class="logo">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="logo">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                </div>
+                
+                <h3 class="text-primary mb-4">نموذج تعاوني فريد للتنمية المجتمعية</h3>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-md-6 mb-4">
+                    <div class="content-box">
+                        <h4 class="text-success"><i class="fas fa-check-circle me-2"></i> لماذا هذا المشروع؟</h4>
+                        <ul>
+                            <li>يتوافق مع رؤية المملكة 2030 وأهدافها الاستراتيجية</li>
+                            <li>يحقق عائداً استثمارياً عالياً في رأس المال البشري</li>
+                            <li>يعزز الصحة العامة ويقلل تكاليف الرعاية الصحية</li>
+                            <li>يقدم نموذجاً للشراكة بين القطاعين العام والخاص</li>
+                            <li>يسهم في بناء مجتمع رياضي واعٍ ومتماسك</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="content-box">
+                        <h4 class="text-primary"><i class="fas fa-rocket me-2"></i> الدعوة للعمل</h4>
+                        <p>نوصي الهيئة الملكية بالجبيل الصناعية ونادي الجبيل الرياضي بـ:</p>
+                        <ul>
+                            <li>تبني هذا المشروع الطموح والبدء في خطوات التنفيذ</li>
+                            <li>تشكيل لجنة مشتركة لدراسة المقترح بشكل أعمق</li>
+                            <li>تخصيص الموارد اللازمة للبدء بالمرحلة الأولى</li>
+                            <li>إشراك المجتمع المحلي في التخطيط والتصميم</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight-text text-center">
+                <i class="fas fa-quote-right fa-2x text-primary mb-3 d-block"></i>
+                <h4 class="mb-3">الاستثمار في صحة ولياقة أبناء الجبيل هو استثمار في أهم مورد تمتلكه هذه المدينة الصناعية العملاقة: <span class="text-primary">الإنسان</span></h4>
+                <p class="mb-0">مشروع مراكز التدريب الرياضية المتخصصة - رؤية 2030 على أرض الواقع</p>
+            </div>
+            
+            <div class="text-center mt-5">
+                <div class="kpi-badge">مجتمع صحي</div>
+                <div class="kpi-badge">لياقة بدنية</div>
+                <div class="kpi-badge">قيم رياضية</div>
+                <div class="kpi-badge">اكتشاف مواهب</div>
+                <div class="kpi-badge">تنمية مجتمعية</div>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="navigation-buttons">
+            <button id="prevBtn" class="btn btn-primary btn-lg">
+                <i class="fas fa-arrow-right me-2"></i> السابق
+            </button>
+            
+            <div>
+                <span id="currentSlide">1</span> / <span id="totalSlides">10</span>
+            </div>
+            
+            <button id="nextBtn" class="btn btn-primary btn-lg">
+                التالي <i class="fas fa-arrow-left ms-2"></i>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Password Protection
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordOverlay = document.getElementById('passwordOverlay');
+            const passwordInput = document.getElementById('passwordInput');
+            const submitPassword = document.getElementById('submitPassword');
+            const passwordError = document.getElementById('passwordError');
+            const correctPassword = '0548214088';
+            
+            // Check if password is already verified in this session
+            if (sessionStorage.getItem('passwordVerified') === 'true') {
+                passwordOverlay.classList.add('password-hidden');
+            }
+            
+            // Submit when Enter key is pressed
+            passwordInput.addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    checkPassword();
+                }
+            });
+            
+            // Submit when button is clicked
+            submitPassword.addEventListener('click', checkPassword);
+            
+            function checkPassword() {
+                if (passwordInput.value === correctPassword) {
+                    passwordOverlay.classList.add('password-hidden');
+                    sessionStorage.setItem('passwordVerified', 'true');
+                } else {
+                    passwordError.style.display = 'block';
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                    // Shake animation for wrong password
+                    passwordInput.classList.add('shake');
+                    setTimeout(() => {
+                        passwordInput.classList.remove('shake');
+                    }, 500);
+                }
+            }
+        });
+        
+        // Slide management
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.indicator-dot');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const currentSlideEl = document.getElementById('currentSlide');
+            const totalSlidesEl = document.getElementById('totalSlides');
+            
+            let currentSlide = 1;
+            const totalSlides = slides.length;
+            
+            totalSlidesEl.textContent = totalSlides;
+            
+            // Initialize charts
+            initializeCharts();
+            
+            // Navigation functions
+            function showSlide(n) {
+                // Hide all slides
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+                
+                // Remove active class from all dots
+                dots.forEach(dot => {
+                    dot.classList.remove('active');
+                });
+                
+                // Show current slide and activate dot
+                slides[n-1].classList.add('active');
+                dots[n-1].classList.add('active');
+                
+                // Update current slide indicator
+                currentSlideEl.textContent = n;
+                currentSlide = n;
+                
+                // Update button states
+                prevBtn.disabled = n === 1;
+                nextBtn.disabled = n === totalSlides;
+                
+                // Reinitialize charts for the current slide
+                if (n === 3) initializeSwotChart();
+                if (n === 4) initializePartnershipChart();
+                if (n === 5) initializeProgramsChart();
+                if (n === 6) initializeFinanceChart();
+                if (n === 8) initializeKpiChart();
+                if (n === 9) initializeRecommendationChart();
+            }
+            
+            // Next slide
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < totalSlides) {
+                    showSlide(currentSlide + 1);
+                }
+            });
+            
+            // Previous slide
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 1) {
+                    showSlide(currentSlide - 1);
+                }
+            });
+            
+            // Dot navigation
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    showSlide(index + 1);
+                });
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === 'Right') {
+                    if (currentSlide > 1) showSlide(currentSlide - 1);
+                } else if (e.key === 'ArrowLeft' || e.key === 'Left') {
+                    if (currentSlide < totalSlides) showSlide(currentSlide + 1);
+                }
+            });
+            
+            // Initialize first slide
+            showSlide(1);
+        });
+        
+        // Initialize all charts
+        function initializeCharts() {
+            initializeSwotChart();
+            initializePartnershipChart();
+            initializeProgramsChart();
+            initializeFinanceChart();
+            initializeKpiChart();
+            initializeRecommendationChart();
+        }
+        
+        // SWOT Chart
+        function initializeSwotChart() {
+            const ctx = document.getElementById('swotChart');
+            if (!ctx) return;
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['نقاط القوة', 'نقاط الضعف', 'الفرص', 'التهديدات'],
+                    datasets: [{
+                        label: 'التقييم الكمي',
+                        data: [9, 5, 8, 6],
+                        backgroundColor: [
+                            'rgba(16, 185, 129, 0.8)',
+                            'rgba(239, 68, 68, 0.8)',
+                            'rgba(245, 158, 11, 0.8)',
+                            'rgba(139, 92, 246, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgb(16, 185, 129)',
+                            'rgb(239, 68, 68)',
+                            'rgb(245, 158, 11)',
+                            'rgb(139, 92, 246)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10,
+                            title: {
+                                display: true,
+                                text: 'مستوى الأهمية (من 10)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.parsed.y}/10`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Partnership Chart
+        function initializePartnershipChart() {
+            const ctx = document.getElementById('partnershipChart');
+            if (!ctx) return;
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['الهيئة الملكية', 'نادي الجبيل', 'مشترك'],
+                    datasets: [{
+                        label: 'توزيع المسؤوليات',
+                        data: [40, 35, 25],
+                        backgroundColor: [
+                            'rgba(30, 58, 138, 0.8)',
+                            'rgba(14, 165, 233, 0.8)',
+                            'rgba(16, 185, 129, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgb(30, 58, 138)',
+                            'rgb(14, 165, 233)',
+                            'rgb(16, 185, 129)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            rtl: true
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.label}: ${context.parsed}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Programs Chart
+        function initializeProgramsChart() {
+            const ctx = document.getElementById('programsChart');
+            if (!ctx) return;
+            
+            new Chart(ctx, {
+                type: 'polarArea',
+                data: {
+                    labels: ['الناشئين (6-12)', 'الشباب (13-30)', 'الكبار (30-60)', 'كبار السن (60+)', 'ذوي الاحتياجات', 'السيدات'],
+                    datasets: [{
+                        label: 'نسبة المشاركة المتوقعة',
+                        data: [20, 25, 30, 10, 5, 10],
+                        backgroundColor: [
+                            'rgba(30, 58, 138, 0.7)',
+                            'rgba(14, 165, 233, 0.7)',
+                            'rgba(16, 185, 129, 0.7)',
+                            'rgba(245, 158, 11, 0.7)',
+                            'rgba(139, 92, 246, 0.7)',
+                            'rgba(236, 72, 153, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgb(30, 58, 138)',
+                            'rgb(14, 165, 233)',
+                            'rgb(16, 185, 129)',
+                            'rgb(245, 158, 11)',
+                            'rgb(139, 92, 246)',
+                            'rgb(236, 72, 153)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            ticks: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            rtl: true
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.label}: ${context.parsed.r}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Finance Chart
+        function initializeFinanceChart() {
+            const ctx = document.getElementById('financeChart');
+            if (!ctx) return;
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['السنة 1', 'السنة 2', 'السنة 3', 'السنة 4', 'السنة 5'],
+                    datasets: [
+                        {
+                            label: 'التكاليف التشغيلية',
+                            data: [80, 75, 70, 68, 65],
+                            borderColor: 'rgba(239, 68, 68, 0.8)',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: 'الإيرادات',
+                            data: [20, 40, 60, 75, 85],
+                            borderColor: 'rgba(16, 185, 129, 0.8)',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: 'العائد الاجتماعي (تقديري)',
+                            data: [30, 50, 70, 85, 95],
+                            borderColor: 'rgba(30, 58, 138, 0.8)',
+                            backgroundColor: 'rgba(30, 58, 138, 0.1)',
+                            borderDash: [5, 5],
+                            tension: 0.3,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'النسبة المئوية (%)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            rtl: true
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.parsed.y}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // KPI Chart
+        function initializeKpiChart() {
+            const ctx = document.getElementById('kpiChart');
+            if (!ctx) return;
+            
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['عدد المنتسبين', 'رضا المستفيدين', 'التحسن في اللياقة', 'المواهب المكتشفة', 'التكلفة لكل منتسب'],
+                    datasets: [
+                        {
+                            label: 'الأهداف المستهدفة',
+                            data: [90, 85, 80, 75, 70],
+                            backgroundColor: 'rgba(30, 58, 138, 0.2)',
+                            borderColor: 'rgba(30, 58, 138, 0.8)',
+                            pointBackgroundColor: 'rgba(30, 58, 138, 0.8)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgba(30, 58, 138, 0.8)'
+                        },
+                        {
+                            label: 'الأداء المتوقع (سنة 1)',
+                            data: [70, 75, 65, 60, 80],
+                            backgroundColor: 'rgba(14, 165, 233, 0.2)',
+                            borderColor: 'rgba(14, 165, 233, 0.8)',
+                            pointBackgroundColor: 'rgba(14, 165, 233, 0.8)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgba(14, 165, 233, 0.8)'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            rtl: true
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.parsed.r}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Recommendation Chart
+        function initializeRecommendationChart() {
+            const ctx = document.getElementById('recommendationChart');
+            if (!ctx) return;
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['تخصيص البرامج', 'النقل الذكي', 'التقنية الرياضية', 'التحليلات التنبؤية', 'التواصل المجتمعي'],
+                    datasets: [
+                        {
+                            label: 'الأهمية (من 10)',
+                            data: [9, 8, 9, 8, 7],
+                            backgroundColor: 'rgba(30, 58, 138, 0.8)',
+                            borderColor: 'rgb(30, 58, 138)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'التكلفة النسبية',
+                            data: [6, 5, 7, 8, 4],
+                            backgroundColor: 'rgba(245, 158, 11, 0.8)',
+                            borderColor: 'rgb(245, 158, 11)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'التأثير المتوقع',
+                            data: [8, 7, 9, 8, 6],
+                            backgroundColor: 'rgba(16, 185, 129, 0.8)',
+                            borderColor: 'rgb(16, 185, 129)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10,
+                            title: {
+                                display: true,
+                                text: 'التقييم (من 10)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            rtl: true
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.parsed.y}/10`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
